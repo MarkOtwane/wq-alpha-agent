@@ -1,0 +1,27 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+dist/
+build/
+*.pyc
+run_logs/
+
+# Ruff
+.ruff_cache/
+
+# Agent-local memory (per-user research notes)
+.claude/
+
+# Private research and competition IP — each user keeps their own.
+# Copy the .example files on first setup; see README.
+submitted-alphas.md
+memory.md
+CLAUDE.md
+
+# Build artifacts
+*.egg-info/
+
+# Generated alpha idea / refinement write-ups (your research)
+*-alpha-idea-*.md
+*-alpha-refine-*.md

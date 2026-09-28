@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 860" width="1060" height="860" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect width="1060" height="860" fill="#fbfcfe"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5a6473"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c0392b"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c98a2e"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e8449"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="46" font-size="24" font-weight="600" fill="#1c2531">WQ Alpha Agent — pipeline</text>
+  <text x="40" y="70" font-size="14" fill="#5a6473">generate → guard → simulate → evaluate 8 gates → refine, until 8/8. It never submits.</text>
+
+  <rect x="40" y="104" width="232" height="192" rx="10" fill="#eef4fd" stroke="#8fb4e8" stroke-width="1.5"/>
+  <text x="56" y="130" font-size="14" font-weight="600" fill="#1c4f9c">Context files</text>
+  <text x="56" y="156" font-size="12.5" fill="#33455e">CLAUDE.md — gates, strategy</text>
+  <text x="56" y="178" font-size="12.5" fill="#33455e">memory.md — patterns, log</text>
+  <text x="56" y="200" font-size="12.5" fill="#33455e">submitted-alphas.md</text>
+  <text x="70" y="218" font-size="11.5" fill="#6b7a90" font-style="italic">correlation hazards</text>
+  <text x="56" y="240" font-size="12.5" fill="#33455e">wq-brain-operators.md</text>
+  <text x="70" y="258" font-size="11.5" fill="#6b7a90" font-style="italic">valid operators only</text>
+  <text x="56" y="284" font-size="11.5" fill="#8a94a6">read by context.py</text>
+  <path d="M 272 168 L 348 168" stroke="#5a6473" stroke-width="1.8" marker-end="url(#arrow)" fill="none"/>
+
+  <rect x="352" y="112" width="330" height="88" rx="10" fill="#ffffff" stroke="#3f7cc4" stroke-width="2"/>
+  <text x="372" y="140" font-size="15" font-weight="600" fill="#1c2531">1 · LLM gateway</text>
+  <text x="372" y="163" font-size="12.5" fill="#4a5568">generate_ideas() · refine_alpha()</text>
+  <text x="372" y="185" font-size="12" fill="#6b7a90">Gemini · OpenRouter · Ollama</text>
+  <text x="612" y="140" font-size="11.5" fill="#8a94a6">llm.py</text>
+  <path d="M 517 200 L 517 240" stroke="#5a6473" stroke-width="1.8" marker-end="url(#arrow)" fill="none"/>
+  <text x="528" y="226" font-size="11.5" fill="#6b7a90">AlphaIdea — expression + settings</text>
+
+  <rect x="352" y="242" width="330" height="94" rx="10" fill="#ffffff" stroke="#c98a2e" stroke-width="2"/>
+  <text x="372" y="270" font-size="15" font-weight="600" fill="#1c2531">2 · Guard</text>
+  <text x="372" y="293" font-size="12.5" fill="#4a5568">operators checked against the verified list</text>
+  <text x="372" y="315" font-size="12.5" fill="#4a5568">novelty: ≥0.92 overlap → reject · family limit</text>
+  <text x="600" y="270" font-size="11.5" fill="#8a94a6">guard.py</text>
+
+  <path d="M 682 289 L 762 289 L 762 156 L 684 156" stroke="#c0392b" stroke-width="1.8" fill="none" marker-end="url(#arrowRed)" stroke-dasharray="6 4"/>
+  <text x="776" y="214" font-size="12.5" font-weight="600" fill="#c0392b">rejected</text>
+  <text x="776" y="234" font-size="11.5" fill="#a5544a">reason fed back to the</text>
+  <text x="776" y="250" font-size="11.5" fill="#a5544a">model, which retries</text>
+
+  <path d="M 517 336 L 517 376" stroke="#5a6473" stroke-width="1.8" marker-end="url(#arrow)" fill="none"/>
+
+  <rect x="352" y="378" width="330" height="106" rx="10" fill="#ffffff" stroke="#3f7cc4" stroke-width="2"/>
+  <text x="372" y="406" font-size="15" font-weight="600" fill="#1c2531">3 · BRAIN client</text>
+  <text x="372" y="429" font-size="12.5" fill="#4a5568">POST /simulations → poll until COMPLETE</text>
+  <text x="372" y="450" font-size="12.5" fill="#4a5568">GET /alphas/{id}</text>
+  <text x="372" y="471" font-size="12.5" fill="#4a5568">GET /alphas/{id}/correlations/self</text>
+  <text x="600" y="406" font-size="11.5" fill="#8a94a6">brain.py</text>
+  <path d="M 517 484 L 517 522" stroke="#5a6473" stroke-width="1.8" marker-end="url(#arrow)" fill="none"/>
+
+  <rect x="352" y="524" width="330" height="106" rx="10" fill="#ffffff" stroke="#3f7cc4" stroke-width="2"/>
+  <text x="372" y="552" font-size="15" font-weight="600" fill="#1c2531">4 · Normalize → evaluate</text>
+  <text x="372" y="575" font-size="12.5" fill="#4a5568">BRAIN wire format → metrics + checks</text>
+  <text x="372" y="597" font-size="12.5" fill="#4a5568">8 gates: turnover ×2, weight, eligibility,</text>
+  <text x="372" y="616" font-size="12.5" fill="#4a5568">Sharpe, fitness, sub-universe, self-corr</text>
+  <text x="536" y="552" font-size="11.5" fill="#8a94a6">normalize.py · evaluator.py</text>
+
+  <path d="M 682 570 L 758 570" stroke="#5a6473" stroke-width="1.6" marker-end="url(#arrow)" fill="none" stroke-dasharray="4 3"/>
+  <rect x="762" y="528" width="258" height="96" rx="10" fill="#f4f5f7" stroke="#b6bdc9" stroke-width="1.5"/>
+  <text x="780" y="554" font-size="14" font-weight="600" fill="#3a4454">run_logs/</text>
+  <text x="780" y="577" font-size="12.5" fill="#55607a">one JSON per iteration</text>
+  <text x="780" y="598" font-size="12.5" fill="#55607a">summary written on 8/8</text>
+  <text x="780" y="617" font-size="11.5" fill="#8a94a6">store.py</text>
+
+  <path d="M 517 630 L 517 668" stroke="#5a6473" stroke-width="1.8" marker-end="url(#arrow)" fill="none"/>
+  <polygon points="517,670 627,712 517,754 407,712" fill="#ffffff" stroke="#5a6473" stroke-width="1.8"/>
+  <text x="517" y="708" font-size="14" font-weight="600" fill="#1c2531" text-anchor="middle">all 8 pass?</text>
+  <text x="517" y="728" font-size="11" fill="#6b7a90" text-anchor="middle">best-so-far kept</text>
+
+  <path d="M 407 712 L 316 712 L 316 156 L 350 156" stroke="#c98a2e" stroke-width="1.8" fill="none" marker-end="url(#arrowAmber)" stroke-dasharray="6 4"/>
+  <text x="120" y="446" font-size="12.5" font-weight="600" fill="#a06a12">no — refine</text>
+  <text x="120" y="466" font-size="11.5" fill="#94794a">failing gates + iteration</text>
+  <text x="120" y="482" font-size="11.5" fill="#94794a">history sent back to the</text>
+  <text x="120" y="498" font-size="11.5" fill="#94794a">model, which may change</text>
+  <text x="120" y="514" font-size="11.5" fill="#94794a">the expression or settings</text>
+
+  <path d="M 627 712 L 704 712" stroke="#1e8449" stroke-width="2" marker-end="url(#arrowGreen)" fill="none"/>
+  <text x="643" y="702" font-size="12.5" font-weight="600" fill="#1e8449">yes</text>
+  <rect x="708" y="668" width="312" height="90" rx="10" fill="#edf8f1" stroke="#1e8449" stroke-width="2"/>
+  <text x="728" y="696" font-size="15" font-weight="600" fill="#14532d">5 · Record &amp; stop</text>
+  <text x="728" y="719" font-size="12.5" fill="#2f5d43">appends the alpha to submitted-alphas.md</text>
+  <text x="728" y="740" font-size="12.5" fill="#2f5d43">prints the submit command, then stops</text>
+  <text x="962" y="696" font-size="11.5" fill="#7ba58f">record.py</text>
+
+  <path d="M 864 758 L 864 778" stroke="#c0392b" stroke-width="1.6" fill="none" marker-end="url(#arrowRed)" stroke-dasharray="4 3"/>
+  <rect x="708" y="780" width="312" height="54" rx="10" fill="#fdf3f2" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="728" y="804" font-size="13" font-weight="600" fill="#a02c1e">Submission stays manual</text>
+  <text x="728" y="823" font-size="11.5" fill="#a5544a">irreversible — spends a competition slot</text>
+
+  <text x="40" y="800" font-size="12" fill="#6b7a90">Method: fix self-correlation first and overshoot it (~0.64), then spend that</text>
+  <text x="40" y="818" font-size="12" fill="#6b7a90">margin recovering fitness via decay, the signed_power exponent,</text>
+  <text x="40" y="836" font-size="12" fill="#6b7a90">neutralization level, and numeric constants inside the expression.</text>
+</svg>
