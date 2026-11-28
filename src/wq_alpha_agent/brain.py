@@ -180,14 +180,56 @@ class BrainClient:
         """Irreversible. Only ever reached through the confirmed CLI path."""
         self.login()
         url = f"{self.config.api_url.rstrip('/')}{self.config.alpha_path}/{alpha_id}/submit"
-        response = self._request_with_retry("POST", url)
+        # A submission POST is not safely retryable: a timeout/503 can mean
+        # BRAIN accepted it but the reply was lost. Send exactly one POST.
+        try:
+            response = self.session.post(url, timeout=self.config.timeout_seconds)
+        except requests.RequestException as exc:
+            raise BrainError(
+                f"Submission outcome is uncertain after one POST: {exc}. "
+                "Do not retry until the alpha's BRAIN status is checked."
+            ) from exc
+        if response.status_code == 503:
+            # BRAIN can use 503 to signal that the submission was queued.
+            # Poll the submit resource with GET; the irreversible POST is not repeated.
+            return self.poll_submission_until_complete(url)
+        if response.status_code >= 400:
+            raise BrainError(
+                f"Submission outcome requires reconciliation (HTTP {response.status_code}): "
+                f"{response.text[:300]}. The POST was not repeated."
+            )
         location = response.headers.get("Location")
-        if response.status_code == 201 and location:
-            return self.poll_until_complete(location)
+        if location:
+            return self.poll_submission_until_complete(location)
         try:
             return response.json()
         except requests.JSONDecodeError:
             return {"status_code": response.status_code, "text": response.text}
+
+    def poll_submission_until_complete(self, location: str) -> dict[str, Any]:
+        """Poll the submission resource with GET only; never repeat its POST."""
+        url = location if location.startswith("http") else f"{self.config.api_url.rstrip('/')}/{location.lstrip('/')}"
+        deadline = time.monotonic() + MAX_POLL_SECONDS
+        while True:
+            response = self._request_with_retry("GET", url)
+            retry_after = response.headers.get("Retry-After")
+            if retry_after:
+                time.sleep(self._parse_retry_after(retry_after))
+            else:
+                data = response.json()
+                status = str(data.get("status", "")).upper()
+                if status in {"SUBMITTED", "ACTIVE", "COMPLETE", "COMPLETED", "DONE", "ERROR", "FAILED"}:
+                    return data
+                time.sleep(self.config.poll_seconds)
+            if time.monotonic() > deadline:
+                raise BrainError("Submission status remained unresolved; the POST was not repeated.")
+
+    def fetch_alpha_checks(self, alpha_id: str) -> dict[str, Any]:
+        """Fetch BRAIN's official readiness checks for this exact alpha."""
+        self.login()
+        url = f"{self.config.api_url.rstrip('/')}{self.config.alpha_path}/{alpha_id}/check"
+        response = self._request_with_retry("GET", url)
+        return response.json()
 
     # --------------------------------------------------------------- helpers
 

@@ -44,8 +44,24 @@ def normalize_settings(settings: dict[str, Any] | None) -> dict[str, Any]:
     for key, value in (settings or {}).items():
         if key not in DEFAULT_SETTINGS:
             continue  # drop invented keys rather than letting BRAIN reject them
-        if key in ENUM_SETTING_KEYS and isinstance(value, str):
-            value = value.upper()
+
+        # BRAIN's pasteurization and nanHandling fields are ON/OFF choice
+        # fields, not booleans. LLMs sometimes return JSON true/false; sending
+        # those through as Python bools becomes the invalid API choice "True".
+        if key in {"pasteurization", "nanHandling"}:
+            if isinstance(value, bool):
+                value = "ON" if value else "OFF"
+            elif isinstance(value, str):
+                normalized = value.strip().upper()
+                if normalized in {"TRUE", "ON", "YES", "1"}:
+                    value = "ON"
+                elif normalized in {"FALSE", "OFF", "NO", "0"}:
+                    value = "OFF"
+                else:
+                    value = normalized
+        elif key in ENUM_SETTING_KEYS and isinstance(value, str):
+            value = value.strip().upper()
+
         merged[key] = value
     return merged
 

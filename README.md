@@ -223,3 +223,24 @@ and your next run will be blind to it as a correlation hazard.
 Research tooling, not financial advice. It reasons about alpha expressions and
 talks to your own BRAIN account; it does not trade. You are responsible for what
 you submit and for following your competition's rules.
+
+
+## Unsubmitted queue and safe manual submission
+
+A candidate that passes all eight local gates is saved to
+`run_logs/unsubmitted_alphas.json`. It is **not** added to `submitted-alphas.md`
+until BRAIN confirms a successful submission.
+
+- `wq-agent unsubmitted` lists locally qualified candidates.
+- `wq-agent submit-ready --alpha-id ID --confirm SUBMIT` checks the saved 8/8
+  evaluation, re-fetches all eight official BRAIN checks, and then makes one
+  submission POST after explicit confirmation.
+- The local ledger in `run_logs/submission_ledger.json` allows at most five
+  confirmed successful submissions per calendar day in Africa/Nairobi time.
+  Simulations and Unsubmitted candidates are not capped.
+- A submission with an uncertain response is never automatically retried. It
+  blocks further submissions until you check that alpha in BRAIN, then run
+  `wq-agent reconcile-submission --alpha-id ID --confirmed-success` or
+  `--confirmed-not-submitted` as appropriate. Use these only after checking
+  the actual BRAIN status.
+- `submitted-alphas.md` is updated only for confirmed successful submissions.

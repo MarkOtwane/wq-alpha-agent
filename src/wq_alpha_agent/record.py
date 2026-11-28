@@ -1,4 +1,4 @@
-"""Append 8/8 alphas to submitted-alphas.md.
+"""Append confirmed successful submissions to submitted-alphas.md.
 
 Append-only by design. The guard reads every backticked expression in that file
 as a correlation hazard, so recording a winner immediately stops the agent from
@@ -9,7 +9,8 @@ is the team's shared record and CLAUDE.md forbids overwriting it.
 from __future__ import annotations
 
 import re
-from datetime import date
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 from .models import Evaluation
@@ -46,7 +47,7 @@ def build_note(evaluation: Evaluation, settings: dict) -> str:
     # would split the row into extra columns.
     return (
         f"{', '.join(parts)} — 8 PASS ⭐ — {', '.join(stats)} — "
-        f"alpha {evaluation.alpha_id}, recorded {date.today().isoformat()}"
+        f"alpha {evaluation.alpha_id}, recorded {datetime.now(ZoneInfo("Africa/Nairobi")).date().isoformat()}"
     )
 
 

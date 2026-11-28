@@ -1,0 +1,42 @@
+{
+  "id": "MOCK0001",
+  "type": "REGULAR",
+  "grade": "AVERAGE",
+  "regular": {
+    "code": "signed_power(rank((open - close) / (high - low)) * rank(ts_rank(volume, 220)), 0.0027)",
+    "operatorCount": 6
+  },
+  "settings": {
+    "instrumentType": "EQUITY",
+    "region": "USA",
+    "universe": "TOP2000",
+    "delay": 1,
+    "neutralization": "SUBINDUSTRY",
+    "decay": 12,
+    "truncation": 0.05,
+    "pasteurization": "ON",
+    "unitHandling": "VERIFY",
+    "nanHandling": "ON",
+    "language": "FASTEXPR",
+    "visualization": false
+  },
+  "is": {
+    "sharpe": 1.39,
+    "fitness": 0.92,
+    "turnover": 0.3312,
+    "returns": 0.1015,
+    "drawdown": 0.0784,
+    "longCount": 941,
+    "shortCount": 938,
+    "checks": [
+      { "name": "LOW_SHARPE", "result": "PASS", "limit": 1.25, "value": 1.39 },
+      { "name": "LOW_FITNESS", "result": "FAIL", "limit": 1.0, "value": 0.92 },
+      { "name": "LOW_TURNOVER", "result": "PASS", "limit": 0.01, "value": 0.3312 },
+      { "name": "HIGH_TURNOVER", "result": "PASS", "limit": 0.7, "value": 0.3312 },
+      { "name": "CONCENTRATED_WEIGHT", "result": "PASS" },
+      { "name": "LOW_SUB_UNIVERSE_SHARPE", "result": "PASS", "limit": 0.01, "value": 0.61 },
+      { "name": "MATCHES_COMPETITION", "result": "PASS" },
+      { "name": "SELF_CORRELATION", "result": "PENDING" }
+    ]
+  }
+}

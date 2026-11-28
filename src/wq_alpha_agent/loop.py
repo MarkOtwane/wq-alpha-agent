@@ -1,6 +1,6 @@
 """The research loop: generate -> simulate -> evaluate -> refine, until 8/8 or budget out.
 
-Deliberately never submits. Reaching 8/8 ends the loop with a ready-to-submit report;
+Deliberately never submits. Reaching 8/8 stores the candidate in the Unsubmitted queue;
 sending the alpha to BRAIN stays a separate, explicitly confirmed CLI command.
 """
 
@@ -17,7 +17,6 @@ from .guard import AlphaGuard
 from .llm import LlmGateway
 from .models import AlphaIdea, Evaluation, IterationRecord
 from .normalize import extract_self_correlation, failed_check_names, normalize_alpha
-from .record import append_submitted_alpha
 from .store import ExperimentStore
 
 
@@ -286,17 +285,5 @@ class ResearchLoop:
     def _ready(self, record: IterationRecord, history: list[IterationRecord]) -> LoopOutcome:
         self.report(f"All 8 gates passed on alpha {record.evaluation.alpha_id}.")
         self.store.write_summary(record.evaluation)
-        self._record_winner(record)
+        self.store.write_ready_candidate(record)
         return LoopOutcome(STATUS_READY, record.idea, record.evaluation, history)
-
-    def _record_winner(self, record: IterationRecord) -> None:
-        """Log the 8/8 alpha so the guard treats it as a hazard on the next run."""
-        if self.submitted_alphas_path is None:
-            return
-        written, message = append_submitted_alpha(
-            self.submitted_alphas_path,
-            record.idea.expression,
-            record.evaluation,
-            record.idea.settings,
-        )
-        self.report(message if written else f"Not recorded — {message}")
